@@ -2,13 +2,13 @@
   "name": "yachtoza",
   "version": "0.1.0",
   "private": true,
-  "scripts": {
+   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
-    "lint": "eslint",
-    "postinstall": "prisma skills sync || exit 0"
+    "lint": "eslint"
   },
+
   "dependencies": {
     "@prisma/client": "^7.10.1",
     "fast-xml-parser": "^5.12.2",
