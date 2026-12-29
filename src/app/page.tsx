@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { PrismaClient, ListingType, YachtType, YachtStatus } from '@prisma/client';
 
+export const instant = false;
+
+
 const prisma = new PrismaClient();
 
 interface HomePageProps {
@@ -11,8 +14,6 @@ interface HomePageProps {
     maxPrice?: string;
   }>;
 }
-
-export const dynamic = 'force-dynamic';
 
 export default async function HomePage({ searchParams }: HomePageProps) {
   const params = await searchParams;

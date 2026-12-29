@@ -3,6 +3,9 @@ import { notFound } from 'next/navigation';
 import { PrismaClient } from '@prisma/client';
 import InquiryForm from '@/components/InquiryForm';
 
+export const instant = false;
+
+
 const prisma = new PrismaClient();
 
 interface YachtDetailProps {
