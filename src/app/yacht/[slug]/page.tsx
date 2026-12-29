@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { PrismaClient } from '@prisma/client';
 import InquiryForm from '@/components/InquiryForm';
 import Logo from '@/components/Logo';
+import type { Metadata } from 'next';
+
 
 
 export const instant = false;
@@ -23,6 +25,66 @@ function getEmbedVideoUrl(url: string | null): string | null {
   }
   return url;
 }
+
+export async function generateMetadata({ params }: YachtDetailProps): Promise<Metadata> {
+  const { slug } = await params;
+
+  const yacht = await prisma.yacht.findUnique({
+    where: { slug },
+    include: {
+      images: { orderBy: { sortOrder: 'asc' }, take: 1 },
+    },
+  });
+
+  if (!yacht) {
+    return {
+      title: 'Yacht Not Found',
+    };
+  }
+
+  const actionLabel =
+    yacht.listingType === 'CHARTER'
+      ? 'for Charter'
+      : yacht.listingType === 'BOTH'
+      ? 'for Sale & Charter'
+      : 'for Sale';
+
+  const pageTitle = `${yacht.title} ${actionLabel} in ${yacht.country}`;
+  const lengthFt = Math.round(Number(yacht.lengthM) * 3.28084);
+  const seoDescription = `${yacht.title} (${Number(yacht.lengthM)}m / ${lengthFt}ft, ${yacht.cabins} cabins) ${actionLabel.toLowerCase()} in ${yacht.marinaPort ? `${yacht.marinaPort}, ` : ''}${yacht.country}. ${yacht.description.slice(0, 130)}...`;
+  const ogImage =
+    yacht.images[0]?.imageUrl ||
+    'https://unsplash.com';
+
+  return {
+    title: pageTitle,
+    description: seoDescription,
+    alternates: {
+      canonical: `https://yachtoza.com{yacht.slug}`,
+    },
+    openGraph: {
+      title: `${pageTitle} | Yachtoza`,
+      description: seoDescription,
+      url: `https://yachtoza.com{yacht.slug}`,
+      type: 'website',
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: yacht.title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${pageTitle} | Yachtoza`,
+      description: seoDescription,
+      images: [ogImage],
+    },
+  };
+}
+
 
 export default async function YachtDetailPage({ params }: YachtDetailProps) {
   const { slug } = await params;
@@ -56,6 +118,28 @@ export default async function YachtDetailPage({ params }: YachtDetailProps) {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
+
+              <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            name: yacht.title,
+            description: yacht.description.slice(0, 300),
+            brand: { '@type': 'Brand', name: yacht.make },
+            image: mainImage,
+            offers: {
+              '@type': 'Offer',
+              priceCurrency: yacht.currency,
+              price: Number(yacht.salePrice || yacht.charterPriceWeekly || 0),
+              availability: 'https://schema.org',
+              url: `https://yachtoza.com{yacht.slug}`,
+            },
+          }),
+        }}
+      />
+
       {/* ÜST MENÜ */}
       <header className="border-b border-slate-200 bg-[#0A192F] text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
