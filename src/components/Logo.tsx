@@ -2,8 +2,10 @@ import Link from 'next/link';
 
 export default function Logo() {
   return (
-    <Link href="/" className="group flex items-center gap-2.5 text-2xl font-bold tracking-wider text-white">
-      {/* Favicon ile Birebir Uyumlu Marka İkonu */}
+    <Link
+      href="/"
+      className="group flex items-center gap-2.5 text-2xl font-bold tracking-wider text-white"
+    >
       <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#C5A059]/40 bg-[#112240] text-[#C5A059] shadow-sm transition group-hover:border-[#C5A059] group-hover:bg-[#C5A059] group-hover:text-[#0A192F]">
         <svg
           xmlns="http://w3.org"

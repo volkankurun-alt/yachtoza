@@ -59,11 +59,8 @@ export default async function YachtDetailPage({ params }: YachtDetailProps) {
       {/* ÜST MENÜ */}
       <header className="border-b border-slate-200 bg-[#0A192F] text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-2 text-2xl font-bold tracking-wider">
-            <Logo />
+                    <Logo />
 
-            <span>YACHTOZA</span>
-          </Link>
           <Link href="/" className="text-xs font-semibold text-slate-300 hover:text-white">
             ← Back to All Yachts
           </Link>

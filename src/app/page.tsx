@@ -73,17 +73,8 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       {/* ÜST MENÜ */}
       <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#0A192F] text-white backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-2 text-2xl font-bold tracking-wider">
-              <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#0A192F] text-white backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <Logo />
+                   <Logo />
 
-            <span className="text-[#C5A059]">⚓</span>
-            <span>YACHTOZA</span>
-          </Link>
-
-            <span>YACHTOZA</span>
-          </Link>
 
           <nav className="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex">
             <Link href="/?type=SALE" className="transition hover:text-white">
