@@ -102,16 +102,25 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         </div>
       </header>
 
-      {/* HERO & ARAMA MOTORU */}
-      <section className="relative bg-[#0A192F] pb-20 pt-16 text-white">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#C5A059]">
+            {/* HERO & ARAMA MOTORU */}
+      <section className="relative overflow-hidden bg-[#0A192F] pb-20 pt-20 text-white">
+        {/* Açık Deniz Yat Arka Plan Görseli */}
+        <img
+          src="https://unsplash.com"
+          alt="Luxury Yacht on Open Sea"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-50"
+        />
+        {/* Yazı Okunabilirliği İçin Koyu Lacivert Gradient Katmanı */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0A192F]/85 via-[#0A192F]/70 to-[#0A192F]" />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#C5A059] drop-shadow">
             Global Yacht Marketplace
           </p>
-          <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight drop-shadow-md sm:text-5xl lg:text-6xl">
             Buy or Charter Your Next <span className="text-[#C5A059]">Dream Yacht</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-slate-300 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-2xl text-base text-slate-200 drop-shadow sm:text-lg">
             Direct access to verified global yacht brokers, charter fleets, and private owners across the Mediterranean and worldwide.
           </p>
 
@@ -198,6 +207,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           </div>
         </div>
       </section>
+
       {/* İLAN VİTRİNİ */}
       <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
