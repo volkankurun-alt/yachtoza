@@ -106,10 +106,11 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       <section className="relative overflow-hidden bg-[#0A192F] pb-20 pt-20 text-white">
         {/* Açık Deniz Yat Arka Plan Görseli */}
         <img
-          src="https://unsplash.com"
+          src="/hero-yacht.jpg"
           alt="Luxury Yacht on Open Sea"
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-50"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-55"
         />
+
         {/* Yazı Okunabilirliği İçin Koyu Lacivert Gradient Katmanı */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#0A192F]/85 via-[#0A192F]/70 to-[#0A192F]" />
 
