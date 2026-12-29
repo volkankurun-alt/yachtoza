@@ -3,8 +3,6 @@ import { PrismaClient, YachtStatus } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
-export const instant = false;
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://yachtoza.com';
 
