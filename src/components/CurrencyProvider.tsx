@@ -134,3 +134,13 @@ export function PriceDisplay({
     </span>
   );
 }
+export function MaxBudgetLabel({ isCharter }: { isCharter: boolean }) {
+  const { currency } = useCurrency();
+  const symbol = currency === 'USD' ? '$' : '€';
+
+  return (
+    <label className="mb-1 block text-xs font-semibold uppercase text-slate-500">
+      {isCharter ? `Max Weekly (${symbol})` : `Max Price (${symbol})`}
+    </label>
+  );
+}

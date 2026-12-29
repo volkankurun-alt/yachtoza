@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { PrismaClient, ListingType, YachtType, YachtStatus } from '@prisma/client';
 import Logo from '@/components/Logo';
-import { CurrencySwitcher, PriceDisplay } from '@/components/CurrencyProvider';
+import { CurrencySwitcher, PriceDisplay, MaxBudgetLabel } from '@/components/CurrencyProvider';
 
 export const instant = false;
 const prisma = new PrismaClient();
@@ -136,9 +136,7 @@ export default async function HomePage({ searchParams }: HomeProps) {
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold uppercase text-slate-500">
-                  {mode === 'CHARTER' ? 'Max Weekly (€)' : 'Max Price (€)'}
-                </label>
+                <MaxBudgetLabel isCharter={mode === 'CHARTER'} />
                 <input
                   type="number"
                   name="maxPrice"
