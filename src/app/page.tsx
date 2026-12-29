@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { PrismaClient, ListingType, YachtType, YachtStatus } from '@prisma/client';
+import Logo from '@/components/Logo';
+
 
 export const instant = false;
 
@@ -72,7 +74,14 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#0A192F] text-white backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-2 text-2xl font-bold tracking-wider">
+              <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#0A192F] text-white backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+          <Logo />
+
             <span className="text-[#C5A059]">⚓</span>
+            <span>YACHTOZA</span>
+          </Link>
+
             <span>YACHTOZA</span>
           </Link>
 
