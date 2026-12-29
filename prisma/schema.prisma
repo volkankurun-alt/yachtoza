@@ -1,0 +1,139 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  role          UserRole  @default(BROKER)
+  companyName   String?
+  contactName   String
+  email         String    @unique
+  whatsappPhone String?
+  country       String?
+  isVerified    Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  yachts        Yacht[]
+  xmlFeeds      XmlFeed[]
+}
+
+enum UserRole {
+  BROKER
+  CHARTER_AGENCY
+  PRIVATE_OWNER
+  ADMIN
+}
+
+model Yacht {
+  id                 String      @id @default(uuid())
+  userId             String
+  user               User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  externalId         String?
+  slug               String      @unique
+  title              String
+  listingType        ListingType @default(SALE)
+  yachtType          YachtType   @default(MOTOR_YACHT)
+
+  make               String
+  model              String
+  year               Int
+
+  lengthM            Decimal     @db.Decimal(6, 2)
+  beamM              Decimal?    @db.Decimal(5, 2)
+  cabins             Int         @default(1)
+  guests             Int?
+  crew               Int?
+
+  country            String
+  region             String?
+  marinaPort         String?
+
+  currency           String      @default("EUR") @db.VarChar(3)
+  salePrice          Decimal?    @db.Decimal(12, 2)
+  charterPriceWeekly Decimal?    @db.Decimal(10, 2)
+  charterPriceDaily  Decimal?    @db.Decimal(10, 2)
+
+  description        String      @db.Text
+  videoUrl           String?
+  virtualTourUrl     String?
+  status             YachtStatus @default(ACTIVE)
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  images             YachtImage[]
+  leads              Lead[]
+
+  @@unique([userId, externalId])
+  @@index([listingType, yachtType, country])
+  @@index([status])
+}
+
+enum ListingType {
+  SALE
+  CHARTER
+  BOTH
+}
+
+enum YachtType {
+  MOTOR_YACHT
+  CATAMARAN
+  SAILING_YACHT
+  GULET
+  SUPERYACHT
+}
+
+enum YachtStatus {
+  ACTIVE
+  PENDING
+  SOLD
+  ARCHIVED
+}
+
+model YachtImage {
+  id        String  @id @default(uuid())
+  yachtId   String
+  yacht     Yacht   @relation(fields: [yachtId], references: [id], onDelete: Cascade)
+  imageUrl  String
+  sortOrder Int     @default(0)
+
+  @@index([yachtId])
+}
+
+model Lead {
+  id           String      @id @default(uuid())
+  yachtId      String
+  yacht        Yacht       @relation(fields: [yachtId], references: [id], onDelete: Cascade)
+  inquiryType  InquiryType @default(BUY)
+  senderName   String
+  senderEmail  String
+  senderPhone  String?
+  charterDates String?
+  message      String      @db.Text
+  createdAt    DateTime    @default(now())
+
+  @@index([yachtId])
+}
+
+enum InquiryType {
+  BUY
+  CHARTER
+}
+
+model XmlFeed {
+  id           String    @id @default(uuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  feedUrl      String
+  feedFormat   String    @default("custom")
+  fieldMapping Json?
+  lastSyncedAt DateTime?
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+}
