@@ -79,13 +79,22 @@ export default async function HomePage({ searchParams }: HomeProps) {
       </header>
 
 
-      <section className="relative overflow-hidden bg-[#0A192F] pb-20 pt-20 text-white">
-        <img
-          src="/hero-yacht.jpg"
-          alt="Yacht on Open Sea"
-          className="absolute inset-0 h-full w-full object-cover opacity-55"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0A192F]/85 via-[#0A192F]/70 to-[#0A192F]" />
+            <section className="relative overflow-hidden bg-[#0A192F] pb-20 pt-20 text-white">
+        {/* Arka Plan Yat Videosu (Otomatik Döngü, Sessiz, Mobil Uyumlu) */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="absolute inset-0 h-full w-full object-cover opacity-60"
+        >
+          <source src="/hero-yacht.mp4" type="video/mp4" />
+        </video>
+
+        {/* Yazıların Net Okunması İçin Koyu Lacivert Gradient Katmanı */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0A192F]/80 via-[#0A192F]/60 to-[#0A192F]" />
+>
         <div className="relative z-10 mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#C5A059]">
             Global Yacht Marketplace
