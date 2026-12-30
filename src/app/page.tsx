@@ -52,19 +52,17 @@ export default async function HomePage({ searchParams }: HomeProps) {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-            <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#0A192F] text-white backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#0A192F] text-white backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-4 lg:px-8">
           <div className="shrink-0">
             <Logo />
           </div>
-
           <nav className="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex">
             <Link href="/?type=SALE" className="hover:text-white">Yachts for Sale</Link>
             <Link href="/?type=CHARTER" className="hover:text-white">Yacht Charter</Link>
             <Link href="/?yachtType=CATAMARAN" className="hover:text-white">Catamarans</Link>
             <Link href="/?yachtType=GULET" className="hover:text-white">Gulets</Link>
           </nav>
-
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <CurrencySwitcher />
             <Link
@@ -78,23 +76,19 @@ export default async function HomePage({ searchParams }: HomeProps) {
         </div>
       </header>
 
-
-            <section className="relative overflow-hidden bg-[#0A192F] pb-20 pt-20 text-white">
-        {/* Arka Plan Yat Videosu (Otomatik Döngü, Sessiz, Mobil Uyumlu) */}
+      <section className="relative overflow-hidden bg-[#0A192F] pb-20 pt-20 text-white">
         <video
           autoPlay
           loop
           muted
           playsInline
           preload="auto"
+          poster="/hero-yacht.jpg"
           className="absolute inset-0 h-full w-full object-cover opacity-60"
         >
           <source src="/hero-yacht.mp4" type="video/mp4" />
         </video>
-
-        {/* Yazıların Net Okunması İçin Koyu Lacivert Gradient Katmanı */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#0A192F]/80 via-[#0A192F]/60 to-[#0A192F]" />
->
         <div className="relative z-10 mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#C5A059]">
             Global Yacht Marketplace
