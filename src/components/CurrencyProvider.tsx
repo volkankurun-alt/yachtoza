@@ -12,16 +12,36 @@ interface CurrencyContextType {
 
 const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined);
 
-export function CurrencyProvider({ children }: { children: React.ReactNode }) {
-  const [currency, setCurrencyState] = useState<Currency>('EUR');
-  const [eurToUsdRate, setEurToUsdRate] = useState<number>(1.08); // Yedek kur
+export function CurrencySwitcher() {
+  const { currency, setCurrency } = useCurrency();
 
-  useEffect(() => {
-    // Kullanıcının daha önceki tercihini hatırla
-    const saved = localStorage.getItem('yachtoza_currency') as Currency;
-    if (saved === 'EUR' || saved === 'USD') {
-      setCurrencyState(saved);
-    }
+  return (
+    <div className="flex shrink-0 items-center rounded-full border border-white/20 bg-white/10 p-0.5 text-[11px] font-bold sm:text-xs">
+      <button
+        type="button"
+        onClick={() => setCurrency('EUR')}
+        className={`whitespace-nowrap rounded-full px-2 py-1 transition sm:px-2.5 ${
+          currency === 'EUR'
+            ? 'bg-[#C5A059] text-[#0A192F]'
+            : 'text-slate-300 hover:text-white'
+        }`}
+      >
+        € EUR
+      </button>
+      <button
+        type="button"
+        onClick={() => setCurrency('USD')}
+        className={`whitespace-nowrap rounded-full px-2 py-1 transition sm:px-2.5 ${
+          currency === 'USD'
+            ? 'bg-[#C5A059] text-[#0A192F]'
+            : 'text-slate-300 hover:text-white'
+        }`}
+      >
+        $ USD
+      </button>
+    </div>
+  );
+}
 
     // Ücretsiz güncel EUR -> USD kurunu çek
     fetch('https://frankfurter.app')
